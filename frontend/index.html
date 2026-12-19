@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyMeta AI — Smart Study &amp; Document Assistant</title>
+  <meta name="description"
+    content="Upload study notes, PDFs, slides, or web articles — ask cited questions, generate summaries, revision notes, interactive quizzes, and flashcards." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=6" />
+</head>
+
+<body>
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <!-- ── Nav ── -->
+  <header class="nav">
+    <a href="#top" class="nav-logo">
+      <span class="nav-logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2L2 7l10 5 10-5-10-5z" />
+          <path d="M2 17l10 5 10-5" />
+          <path d="M2 12l10 5 10-5" />
+        </svg>
+      </span>
+      StudyMeta AI
+    </a>
+    <nav class="nav-links">
+      <a href="#how-it-works">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#study-modes">Interactive Preview</a>
+      <a href="#demo">Study Studio</a>
+    </nav>
+
+    <div class="nav-actions">
+      <div class="checkbox-apple" title="Toggle light / dark theme">
+        <input class="yep" id="check-apple" type="checkbox" aria-label="Toggle light theme" />
+        <label for="check-apple"></label>
+      </div>
+
+      <a href="#demo" class="btn btn-primary">Open Study Studio</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ── Hero ── -->
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Multi-Doc RAG · Study Studio</span>
+        <h1>Turn any study doc<br />into an interactive<br /><span class="hero-accent">AI study partner.</span></h1>
+        <p class="hero-sub">
+          Upload PDFs, lecture slides, DOCX, spreadsheets, pasted notes, or web articles.
+          Ask multi-turn questions with clickable page citations, or generate full summaries,
+          revision notes, interactive quizzes, and active-recall flashcards in one click.
+        </p>
+        <div class="hero-actions">
+          <a href="#demo" class="btn btn-primary btn-lg">Launch Study Studio →</a>
+          <a href="#features" class="btn btn-ghost btn-lg">Explore tools</a>
+        </div>
+        <div class="hero-stats">
+          <div><span class="hero-stat-num">7</span><span class="hero-stat-label">study modes</span></div>
+          <div><span class="hero-stat-num">10+</span><span class="hero-stat-label">formats + URLs</span></div>
+          <div><span class="hero-stat-num">100%</span><span class="hero-stat-label">source cited</span></div>
+        </div>
+      </div>
+
+      <!-- Signature element: live retrieval mockup -->
+      <div class="hero-visual" aria-hidden="true">
+        <div class="demo-window">
+          <div class="demo-titlebar">
+            <span class="demo-dot"></span><span class="demo-dot"></span><span class="demo-dot"></span>
+            <span class="demo-titlebar-label">studymeta-assistant</span>
+          </div>
+          <div class="demo-body">
+            <div class="demo-msg demo-msg-user" id="demo-question">Summarize Lecture 4 &amp; quiz me on key theorems</div>
+
+            <div class="demo-retrieval" id="demo-retrieval">
+              <span class="demo-retrieval-label">Chunking &amp; searching across 3 study docs · cosine top-4</span>
+              <div class="demo-scan" id="demo-scan"></div>
+            </div>
+
+            <div class="demo-msg demo-msg-bot" id="demo-answer" style="display:none;">
+              <span class="demo-badge">● Grounded · 93% match</span>
+              <p><strong>Lecture 4 Overview:</strong> Covers Dynamic Programming optimal substructure, memoization vs. tabulation, and 0/1 Knapsack complexity <code>O(nW)</code>.</p>
+              <div class="demo-sources">
+                <div class="demo-source"><span>Algorithms-L4.pdf · p.7</span><div class="demo-source-bar"><i style="width:93%"></i></div></div>
+                <div class="demo-source"><span>DP-Revision-Notes.docx · p.2</span><div class="demo-source-bar"><i style="width:81%"></i></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── How it works ── -->
+    <section class="pipeline-section" id="how-it-works">
+      <span class="section-eyebrow">How it works</span>
+      <h2>Built for real studying, not black-box guesses.</h2>
+      <div class="pipeline-row">
+        <div class="pipeline-card">
+          <span class="pipeline-index">01</span>
+          <h3>Ingest &amp; Chunk</h3>
+          <p>Files, notes, and URLs are parsed and split into overlapping 900-char chunks with page metadata.</p>
+        </div>
+        <div class="pipeline-card">
+          <span class="pipeline-index">02</span>
+          <h3>Embed &amp; Index</h3>
+          <p>Each chunk is embedded into a persistent ChromaDB cosine index alongside its document ID.</p>
+        </div>
+        <div class="pipeline-card">
+          <span class="pipeline-index">03</span>
+          <h3>Hybrid Retrieve</h3>
+          <p>Questions match by cosine similarity + keyword boost, scoped to whichever documents you select.</p>
+        </div>
+        <div class="pipeline-card">
+          <span class="pipeline-index">04</span>
+          <h3>Stream &amp; Practice</h3>
+          <p>Answers stream with inspectable citations, follow-up prompts, interactive MCQs, and flashcards.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Features ── -->
+    <section class="features" id="features">
+      <span class="section-eyebrow">What it does</span>
+      <h2>Everything you need from upload to exam prep.</h2>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">📚</div>
+          <h3>Multi-doc library</h3>
+          <p>Upload PDFs, PPTX, DOCX, XLSX, CSV, TXT, paste notes, or fetch web articles into one library.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📝</div>
+          <h3>Full summaries &amp; notes</h3>
+          <p>One-click Executive Summaries, Revision Notes, Key Concepts tables, and ELI5 explanations.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">❓</div>
+          <h3>Interactive MCQs &amp; flashcards</h3>
+          <p>Auto-generate graded practice quizzes with explanations and flippable active-recall cards.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔍</div>
+          <h3>Click-to-inspect citations</h3>
+          <p>Every answer shows similarity bars — click any source to read the exact passage from your doc.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🕘</div>
+          <h3>Memory &amp; session history</h3>
+          <p>Follow-up questions understand context, and study sessions save automatically with Markdown export.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Streaming, voice &amp; shortcuts</h3>
+          <p>Real-time SSE streaming, optional voice input/read-aloud, and keyboard shortcuts (<kbd>/</kbd> to focus).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Interactive Study Mode Explorer ── -->
+    <section class="explorer-section" id="study-modes">
+      <span class="section-eyebrow">Interactive Preview</span>
+      <h2>See how StudyMeta AI transforms your notes.</h2>
+      <p class="workspace-sub">Click any study mode below to try an interactive preview right here.</p>
+
+      <div class="explorer-grid">
+        <div class="explorer-controls">
+          <div class="explorer-mode-list" role="tablist" aria-label="Study mode previews">
+            <button type="button" class="explorer-mode-btn active" data-preview="quiz">
+              <span class="explorer-mode-icon">❓</span>
+              <div>
+                <strong>Interactive MCQ Quiz</strong>
+                <small>Click an option for instant grading &amp; explanation</small>
+              </div>
+            </button>
+            <button type="button" class="explorer-mode-btn" data-preview="flashcard">
+              <span class="explorer-mode-icon">🃏</span>
+              <div>
+                <strong>Active-Recall Flashcard</strong>
+                <small>Flip card to reveal answer &amp; memory cue</small>
+              </div>
+            </button>
+            <button type="button" class="explorer-mode-btn" data-preview="summary">
+              <span class="explorer-mode-icon">📝</span>
+              <div>
+                <strong>Executive Summary</strong>
+                <small>Full-doc overview with source page citations</small>
+              </div>
+            </button>
+            <button type="button" class="explorer-mode-btn" data-preview="notes">
+              <span class="explorer-mode-icon">📒</span>
+              <div>
+                <strong>Exam Revision Notes</strong>
+                <small>Key formulas, definitions &amp; exam watch-outs</small>
+              </div>
+            </button>
+            <button type="button" class="explorer-mode-btn" data-preview="eli5">
+              <span class="explorer-mode-icon">💡</span>
+              <div>
+                <strong>ELI5 Intuition Mode</strong>
+                <small>Tough topics explained with simple analogies</small>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div class="explorer-stage" id="explorer-stage">
+          <!-- Populated interactively by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Live Study Studio Workspace ── -->
+    <section class="workspace-section" id="demo">
+      <span class="section-eyebrow">Study Studio</span>
+      <h2>Upload your study material. Learn faster.</h2>
+      <p class="workspace-sub">Add multiple PDFs, slides, notes, or URLs — then chat, summarize, compare, or quiz yourself.</p>
+
+      <div class="studio-shell">
+        <!-- Left Sidebar: Ingestion + Library + Sessions -->
+        <aside class="workspace-panel studio-sidebar">
+          <div class="sidebar-block">
+            <div class="block-header">
+              <h3>1. Add Study Material</h3>
+            </div>
+
+            <div class="ingest-tabs" role="tablist">
+              <button type="button" class="ingest-tab active" data-ingest="file">Files</button>
+              <button type="button" class="ingest-tab" data-ingest="text">Paste Notes</button>
+              <button type="button" class="ingest-tab" data-ingest="url">Web URL</button>
+            </div>
+
+            <!-- File upload tab -->
+            <div class="ingest-pane active" id="ingest-pane-file">
+              <label id="drop-zone" class="drop-zone" for="file-input">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M12 16V4M12 4l-4 4M12 4l4 4" />
+                  <path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
+                </svg>
+                <span id="drop-zone-label">Drop files or click to browse</span>
+                <span class="drop-zone-hint">PDF · PPTX · DOCX · XLSX · CSV · TXT · MD</span>
+              </label>
+              <input type="file" id="file-input" accept=".pdf,.txt,.md,.doc,.docx,.xlsx,.xls,.csv,.pptx,.html,.htm,.json" multiple hidden />
+            </div>
+
+            <!-- Paste notes tab -->
+            <div class="ingest-pane" id="ingest-pane-text">
+              <input type="text" id="note-title-input" class="studio-field" placeholder="Note title (e.g. Biology Ch. 3)" />
+              <textarea id="note-text-input" class="studio-textarea" rows="4" placeholder="Paste lecture notes, syllabus, or article text here..."></textarea>
+              <button type="button" id="upload-text-btn" class="btn btn-primary btn-sm">Index Notes</button>
+            </div>
+
+            <!-- URL tab -->
+            <div class="ingest-pane" id="ingest-pane-url">
+              <input type="url" id="url-input" class="studio-field" placeholder="https://en.wikipedia.org/wiki/..." />
+              <button type="button" id="upload-url-btn" class="btn btn-primary btn-sm">Fetch &amp; Index URL</button>
+            </div>
+
+            <div id="upload-status" class="upload-status upload-status-empty">
+              <span class="status-dot"></span>
+              <span id="upload-status-text">No documents indexed yet</span>
+            </div>
+          </div>
+
+          <!-- Document Library -->
+          <div class="sidebar-block">
+            <div class="block-header">
+              <h3>2. Document Library <span id="doc-count-badge" class="count-pill">0</span></h3>
+              <button id="reset-btn" class="text-btn danger" type="button" title="Delete all indexed documents">Clear all</button>
+            </div>
+            <div id="doc-list" class="doc-list">
+              <div class="doc-list-empty">Uploaded docs appear here. Check/uncheck to focus AI on specific files.</div>
+            </div>
+          </div>
+
+          <!-- Retrieval & Answer Controls -->
+          <div class="sidebar-block">
+            <div class="workspace-controls">
+              <div class="control-row">
+                <label class="topk-label" for="topk-slider">Top-K chunks: <span id="topk-value">4</span></label>
+                <input type="range" id="topk-slider" min="1" max="12" value="4" />
+              </div>
+              <div class="control-row">
+                <label class="topk-label" for="depth-select">Answer style</label>
+                <select id="depth-select" class="studio-select">
+                  <option value="detailed" selected>Detailed (Exam-ready)</option>
+                  <option value="concise">Concise (Quick bullets)</option>
+                  <option value="eli5">ELI5 (Simple analogies)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Session History -->
+          <div class="sidebar-block">
+            <div class="block-header">
+              <h3>3. Study Sessions</h3>
+              <button type="button" id="new-session-btn" class="text-btn">+ New</button>
+            </div>
+            <div id="session-list" class="session-list"></div>
+          </div>
+        </aside>
+
+        <!-- Main Studio Right Panel -->
+        <div class="workspace-panel studio-main">
+          <!-- Studio Mode Tabs + Export -->
+          <div class="studio-topbar">
+            <div class="mode-tabs" role="tablist">
+              <button type="button" class="mode-tab active" data-mode="chat">💬 Chat &amp; Notes</button>
+              <button type="button" class="mode-tab" data-mode="quiz">❓ Practice Quiz</button>
+              <button type="button" class="mode-tab" data-mode="flashcards">🃏 Flashcards</button>
+            </div>
+            <div class="studio-top-actions">
+              <button type="button" id="export-chat-btn" class="btn btn-outline btn-xs" title="Download chat &amp; notes as Markdown">⬇ Export .md</button>
+              <button type="button" id="clear-chat-btn" class="btn btn-outline btn-xs" title="Clear current conversation">Clear chat</button>
+            </div>
+          </div>
+
+          <!-- One-Click Study Actions -->
+          <div class="study-actions-bar">
+            <button type="button" class="action-chip" data-action="summary" disabled>📝 Summarize</button>
+            <button type="button" class="action-chip" data-action="notes" disabled>📒 Revision Notes</button>
+            <button type="button" class="action-chip" data-action="key_concepts" disabled>🧠 Key Concepts</button>
+            <button type="button" class="action-chip" data-action="eli5" disabled>💡 Explain Simply</button>
+            <button type="button" class="action-chip" data-action="compare" disabled>⚖️ Compare Docs</button>
+            <button type="button" class="action-chip action-chip-accent" data-action="quiz" disabled>❓ Quiz Me</button>
+            <button type="button" class="action-chip action-chip-accent" data-action="flashcards" disabled>🃏 Flashcards</button>
+          </div>
+
+          <!-- Mode 1: Chat Pane -->
+          <div class="mode-pane active" id="mode-pane-chat">
+            <div id="chat-log" class="chat-log">
+              <div class="chat-placeholder" id="chat-placeholder">
+                <div class="placeholder-title">Your Study Studio is ready</div>
+                <p>Upload PDFs, slides, notes, or a web URL on the left, then ask anything or click any quick study tool above.</p>
+              </div>
+            </div>
+
+            <form id="chat-form" class="chat-form">
+              <button type="button" id="voice-btn" class="icon-btn" title="Voice input" aria-label="Voice input" disabled>🎤</button>
+              <input
+                type="text"
+                id="chat-input"
+                class="chat-input"
+                placeholder="Ask a question, or press '/' to focus…"
+                autocomplete="off"
+                disabled
+              />
+              <button type="submit" id="chat-send" class="btn btn-primary" disabled>Ask</button>
+            </form>
+          </div>
+
+          <!-- Mode 2: Interactive Quiz Pane -->
+          <div class="mode-pane" id="mode-pane-quiz">
+            <div class="tool-toolbar">
+              <input type="text" id="quiz-topic-input" class="studio-field" placeholder="Optional focus topic (e.g. Chapter 2, Recursion)…" />
+              <select id="quiz-count-select" class="studio-select compact">
+                <option value="5" selected>5 Questions</option>
+                <option value="8">8 Questions</option>
+                <option value="10">10 Questions</option>
+              </select>
+              <button type="button" id="generate-quiz-btn" class="btn btn-primary btn-sm" disabled>Generate Quiz</button>
+            </div>
+            <div id="quiz-container" class="tool-stage">
+              <div class="tool-empty">Upload study material and click <strong>Generate Quiz</strong> to test yourself with instant explanations.</div>
+            </div>
+          </div>
+
+          <!-- Mode 3: Interactive Flashcards Pane -->
+          <div class="mode-pane" id="mode-pane-flashcards">
+            <div class="tool-toolbar">
+              <input type="text" id="cards-topic-input" class="studio-field" placeholder="Optional focus topic…" />
+              <select id="cards-count-select" class="studio-select compact">
+                <option value="6" selected>6 Cards</option>
+                <option value="8">8 Cards</option>
+                <option value="12">12 Cards</option>
+              </select>
+              <button type="button" id="generate-cards-btn" class="btn btn-primary btn-sm" disabled>Generate Flashcards</button>
+            </div>
+            <div id="flashcards-container" class="tool-stage">
+              <div class="tool-empty">Upload study material and click <strong>Generate Flashcards</strong> for active recall practice.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Source Inspector Modal -->
+  <div id="source-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-source-title">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow">Retrieved Source Passage</span>
+          <h4 id="modal-source-title">Document</h4>
+        </div>
+        <button type="button" id="modal-close-btn" class="icon-btn" aria-label="Close modal">✕</button>
+      </div>
+      <div id="modal-source-meta" class="modal-meta"></div>
+      <pre id="modal-source-text" class="modal-body-text"></pre>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h3>StudyMeta AI</h3>
+        <p>
+          AI-powered study &amp; document assistant built with multi-document RAG,
+          streaming answers, cited sources, interactive quizzes, and flashcards.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="#top">Home</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#features">Features</a>
+        <a href="#study-modes">Interactive Preview</a>
+        <a href="#demo">Study Studio</a>
+      </div>
+
+      <div class="footer-contact">
+        <h4>Shortcuts</h4>
+        <span class="shortcut-row"><kbd>/</kbd> Focus question input</span>
+        <span class="shortcut-row"><kbd>Ctrl+Shift+N</kbd> New session</span>
+        <span class="shortcut-row"><kbd>Esc</kbd> Close citation modal</span>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Geetanjali · StudyMeta AI</p>
+    </div>
+  </footer>
+
+  <script src="script.js?v=8"></script>
+</body>
+
+</html>

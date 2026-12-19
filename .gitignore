@@ -1,0 +1,26 @@
+# Environment variables (keep secrets out of Git!)
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Jupyter
+.ipynb_checkpoints/
+
+# VS Code
+.vscode/
+
+# Virtual Environments
+venv/
+.venv/
+env/
+
+# Local uploads & ChromaDB vector store
+uploads/
+data/
+
+# OS files
+.DS_Store
+Thumbs.db
