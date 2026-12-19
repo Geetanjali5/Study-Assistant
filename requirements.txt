@@ -1,5 +1,6 @@
 Flask
 flask-cors
+gunicorn
 python-dotenv
 
 langchain
@@ -19,8 +20,6 @@ docx2txt
 pandas
 openpyxl
 beautifulsoup4
-
-unstructured
 pymupdf
 
 numpy
